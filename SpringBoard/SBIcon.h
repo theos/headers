@@ -22,7 +22,9 @@
 
 @property (nonatomic, assign) BOOL isFolderIcon;
 
-- (UIImage *)generateIconImage:(NSInteger)type API_DEPRECATED_WITH_REPLACEMENT("generateIconImageWithInfo:", ios(3.0, 13.0));
+- (UIImage *)iconImageWithInfo:(SBIconImageInfo)iconImageInfo API_AVAILABLE(ios(17.0));
+
+- (UIImage *)generateIconImage:(NSInteger)type API_DEPRECATED_WITH_REPLACEMENT("generateIconImageWithInfo:", ios(3.0, 17.0));
 - (UIImage *)generateIconImageWithInfo:(SBIconImageInfo)iconImageInfo API_AVAILABLE(ios(13.0));
 
 - (UIImage *)getIconImage:(MIIconVariant)variant;
