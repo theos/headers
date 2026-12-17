@@ -30,6 +30,6 @@
 
 @property (nonatomic, retain) UIWindow *window;
 @property (readonly) BOOL isLocked;
-@property (nonatomic, retain, readonly) SBApplication *_accessibilityFrontMostApplication;
+@property (nonatomic, retain, readonly) SBApplication *_accessibilityFrontMostApplication NS_DEPRECATED_IOS(3_0, 27_0, "Use +[SBMainSwitcherControllerCoordinator _shim_activeSwitcherController], -[SBSwitcherController layoutStatePrimaryElement], -[SBLayoutElement workspaceEntity], -[SBWorkspaceEntity applicationSceneEntity], and -[SBApplicationSceneEntity application]");
 
 @end
