@@ -102,7 +102,29 @@
  */
 #define kIOPSPowerAdapterFamilyKey          "FamilyCode"
 
+/*!
+ * @define      kIOPSPowerAdapterCurrentKey     
+ *
+ * @abstract    This key refers to the current of the external AC power adapter attached to a portable. 
+ *              The value associated with this key is a CFNumberRef kCFNumberIntType integer value, in units of mAmps.
+ *
+ * @discussion  This key may be present in the dictionary returned from 
+ *              @link //apple_ref/c/func/IOPSCopyExternalPowerAdapterDetails IOPSCopyExternalPowerAdapterDetails @/link
+ *              This key might not be defined in the adapter details dictionary.
+ */
+#define kIOPSPowerAdapterCurrentKey         "Current"
 
+/*!
+ * @define      kIOPSPowerAdapterSourceKey     
+ *
+ * @abstract    This key refers to the source of the power.
+ *              The value associated with this key is a CFNumberRef kCFNumberIntType integer value.
+ *
+ * @discussion  This key may be present in the dictionary returned from 
+ *              @link //apple_ref/c/func/IOPSCopyExternalPowerAdapterDetails IOPSCopyExternalPowerAdapterDetails @/link
+ *              This key might not be defined in the adapter details dictionary.
+ */
+#define kIOPSPowerAdapterSourceKey          "Source"
 
 
 /*! 
@@ -121,15 +143,20 @@
 
 /*!
  * @define      kIOPSLowWarnLevelKey 
+ * @abstract    Specifies the battery capacity percentage at which device is considered to be low on power.
+ *              Typically used to show initial warning to the user.
  *
- * @abstract    Key for the "Warning" UPS low power trigger-level. Default is 50%.
+ *              Holds a CFNumber, with possible values between 0-100.
 */
 #define kIOPSLowWarnLevelKey           "Low Warn Level"
 
 /*!
  * @define      kIOPSDeadWarnLevelKey 
+ * @abstract    Specifies the battery capacity percentage at which device is considered to be very low on power and
+ *              soon will not be functional. Typically used to show final warning to the user.
  *
- * @abstract    Key for the "Shutdown System" low power trigger-level. Default is 20%.
+ *              Holds a CFNumber, with possible values between 0-100.
+ *
  */
 #define kIOPSDeadWarnLevelKey          "Shutdown Level"
 
@@ -184,6 +211,49 @@
  */
 #define kIOPSCommandStartupDelayKey           "Startup Delay"
 
+/*!
+ * @define      kIOPSCommandSetCurrentLimitKey
+ *
+ * @abstract Tell the UPS the max current it can draw from an attached power source
+ * @discussion
+ *              <ul>
+ *                  <li>The matching argument should be a CFNumber of kCFNumberIntType specifying the UPS' new current
+ *                  <li>limit in mA.
+ */
+#define kIOPSCommandSetCurrentLimitKey        "Set Current Limit"
+
+/*!
+ * @define      kIOPSCommandSetRequiredVoltageKey
+ *
+ * @abstract Tell the UPS the minimum voltage it needs to provide.
+ * @discussion
+ *              <ul>
+ *                  <li>The matching argument should be a CFNumber of kCFNumberIntType specifying the required voltage
+ *                  <li>from a UPS in mV.
+ */
+#define kIOPSCommandSetRequiredVoltageKey       "Set Required Voltage"
+
+/*!
+ * @define      kIOPSCommandSendCurrentStateOfCharge
+ *
+ * @abstract Tell the UPS the device's current state of charge
+ * @discussion
+ *              <ul>
+ *                  <li>The matching argument should be a CFNumber of kCFNumberIntType specifying the device's
+ *                  <li>state of charge as a percentage.
+ */
+#define kIOPSCommandSendCurrentStateOfCharge       "Send Current State of Charge"
+
+/*!
+ * @define      kIOPSCommandSendCurrentTemperature
+ *
+ * @abstract Tell the UPS the device's current temperature
+ * @discussion
+ *              <ul>
+ *                  <li>The matching argument should be a CFNumber of kCFNumberIntType specifying the device's
+ *                  <li>temperature in degrees deciKelvin.
+ */
+#define kIOPSCommandSendCurrentTemperature       "Send Current Temperature"
 
 /*!
  * @group       Power Source data keys
@@ -211,13 +281,12 @@
 /*!
  * @define      kIOPSPowerSourceIDKey
  *
- * @abstract    CFNumber key uniquely identifying a UPS attached to the system.
+ * @abstract    CFNumber key uniquely identifying the power source.
  *
  * @discussion
  *              <ul>
- *              <li> Apple UPS power sources will publish this key.
- *              <li> Callers should not set this key; OS X power management will publish this key for UPS's.
- *              <li> Type CFNumber, kCFNumberIntType, uniquely identifying an attached UPS.
+ *              <li> Callers should not set this key; OS X power management will publish this key for all power sources
+ *              <li> Type CFNumber, kCFNumberIntType, uniquely identifying the power source
  *              </ul>
  */
  
@@ -233,7 +302,7 @@
  *              <ul>
  *              <li> Apple-defined power sources will publish this key.
  *              <li> For power source creators: Providing this key is REQUIRED.
- *              <li> <code>@link kIOPSBatteryPowerValue @/link</code> indicates power source is drawing internal power;
+ *              <li> <code>@link kIOPSBatteryPowerValue @/link</code> indicates power source is drawing internal power; 
  *                   <code>@link kIOPSACPowerValue@/link</code> indicates power source is connected to an external power source.
  *              <li> Type CFString, value is <code>@link kIOPSACPowerValue@/link</code>, <code>@link kIOPSBatteryPowerValue@/link</code>, or <code>@link kIOPSOffLineValue@/link</code>.
  *              </ul>
@@ -288,6 +357,20 @@
 #define kIOPSDesignCapacityKey          "DesignCapacity"
 
 /*!
+ * @define      kIOPSNominalCapacityKey
+ * @abstract    CFDictionary key for the current power source's normalized full, or "nominal", charge capacity
+ * @discussion
+ *              <ul>
+ *              <li> Apple-defined power sources might not publish this key.
+ *              <li> The power source's software may specify the units for this key. The units must be consistent for all capacities reported by this power source.
+ *              <li> For power source creators: Providing this key is RECOMMENDED.
+ *              <li> Type CFNumber kCFNumberIntType (signed integer)
+ *              </ul>
+ */
+
+#define kIOPSNominalCapacityKey         "Nominal Capacity"
+
+/*!
  * @define      kIOPSTimeToEmptyKey
  * @abstract    CFDictionary key for the current power source's time remaining until empty.
  * @discussion
@@ -334,6 +417,19 @@
 #define kIOPSIsChargingKey             "Is Charging"
 
 /*!
+ * @define      kIOPSInternalFailureKey
+ * @abstract    CFDictionary key for whether the current power source has experienced a failure
+ * @discussion
+ *              <ul>
+ *              <li> Apple-defined power sources might not publish this key.
+ *              <li> For power source creators: Providing this key is RECOMMENDED.
+ *              <li> Type CFBoolean - kCFBooleanTrue or kCFBooleanFalse
+ *              </ul>
+ */
+
+#define kIOPSInternalFailureKey        "Internal Failure"
+
+/*!
  * @define      kIOPSIsPresentKey
  * @abstract    CFDictionary key for the current power source's presence. 
  * @discussion
@@ -374,6 +470,18 @@
  */
 
 #define kIOPSCurrentKey                "Current"
+
+/*!
+ * @define      kIOPSTemperatureKey
+ * @abstract    CFDictionary key for the current power source's temperature.
+ * @discussion
+ *              <ul>
+ *              <li> Apple-defined power sources will publish this key.
+ *              <li> For power source creators: Providing this key is RECOMMENDED.
+ *              <li> Type CFNumber kCFNumberIntType (signed integer) - units are C
+ *              </ul>
+ */
+#define kIOPSTemperatureKey                         "Temperature"
 
 /*!
  * @define      kIOPSNameKey
@@ -418,6 +526,32 @@
  */
 
 #define kIOPSTransportTypeKey          "Transport Type"
+
+/*!
+ * @define      kIOPSVendorIDKey
+ * @abstract    CFDictionary key for the current power source's vendor ID.
+ * @discussion
+ *              <ul>
+ *              <li> Apple-defined power sources will publish this key.
+ *              <li> For power source creators: Providing this key is RECOMMENDED.
+ *              <li> Type CFNumberRef
+ *              </ul>
+ */
+
+#define kIOPSVendorIDKey          "Vendor ID"
+
+/*!
+ * @define      kIOPSProductIDKey
+ * @abstract    CFDictionary key for the current power source's product ID.
+ * @discussion
+ *              <ul>
+ *              <li> Apple-defined power sources will publish this key.
+ *              <li> For power source creators: Providing this key is RECOMMENDED.
+ *              <li> Type CFNumberRef
+ *              </ul>
+ */
+
+#define kIOPSProductIDKey          "Product ID"
 
 /*!
  * @define      kIOPSVendorDataKey
@@ -768,6 +902,5 @@
  *  @abstract   Potential value for key <code>@link kIOPSBatteryFailureModesKey@/link</code>
  */
 #define kIOPSFailureFuseBlown                       "Fuse Blown"
-
 
 #endif
