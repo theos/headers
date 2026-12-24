@@ -409,8 +409,40 @@
 #define kCFCoreFoundationVersionNumber_iOS_18_3 3301
 #endif
 
+#ifndef kCFCoreFoundationVersionNumber_iOS_18_4
+#define kCFCoreFoundationVersionNumber_iOS_18_4 3423
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_18_5
+#define kCFCoreFoundationVersionNumber_iOS_18_5 3502
+#endif
+
 #ifndef kCFCoreFoundationVersionNumber_iOS_26_0
 #define kCFCoreFoundationVersionNumber_iOS_26_0 4040.1
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_26_1
+#define kCFCoreFoundationVersionNumber_iOS_26_1 4109.1
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_26_2
+#define kCFCoreFoundationVersionNumber_iOS_26_2 4201
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_26_3
+#define kCFCoreFoundationVersionNumber_iOS_26_3 4302
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_26_4
+#define kCFCoreFoundationVersionNumber_iOS_26_4 4424.1
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_26_5
+#define kCFCoreFoundationVersionNumber_iOS_26_5 5026.5
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_26_6
+#define kCFCoreFoundationVersionNumber_iOS_26_6 5026.6
 #endif
 
 #ifndef kCFCoreFoundationVersionNumber_iOS_27_0
@@ -423,6 +455,10 @@
 
 #ifndef kCFCoreFoundationVersionNumber_iOS_27_2
 #define kCFCoreFoundationVersionNumber_iOS_27_2 5027.1
+#endif
+
+#ifndef kCFCoreFoundationVersionNumber_iOS_27_3
+#define kCFCoreFoundationVersionNumber_iOS_27_3 5027.2
 #endif
 
 #ifndef kCFCoreFoundationVersionNumber10_10
