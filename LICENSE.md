@@ -3,7 +3,6 @@ There is no particular license on this repo. Files in this repo come from many s
 
 ## By Author
 ### Apple
-* IOKit: [Apple Public Source License](https://opensource.apple.com/license/apsl/)
 * MediaPlayer, Celestial: [2-Clause BSD License](https://github.com/WebKit/webkit/blob/master/Source/WebCore/LICENSE-APPLE)
 * launch.h: [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)
 
