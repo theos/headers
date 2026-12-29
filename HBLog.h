@@ -18,7 +18,7 @@
 	#else
 		#define HBLogDebug(...)
 	#endif
-	#define HBLogInfo(...) HB_LOG_INTERNAL(OS_LOG_TYPE_INFO, "INFO", __VA_ARGS__)
+	#define HBLogInfo(...) HB_LOG_INTERNAL(OS_LOG_TYPE_DEFAULT, "INFO", __VA_ARGS__)
 	#define HBLogWarn(...) HB_LOG_INTERNAL(OS_LOG_TYPE_DEFAULT, "WARN", __VA_ARGS__)
 	#define HBLogError(...) HB_LOG_INTERNAL(OS_LOG_TYPE_ERROR, "ERROR", __VA_ARGS__)
 #else
